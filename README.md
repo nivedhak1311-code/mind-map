@@ -2,6 +2,8 @@
 
 A mental wellness web application designed to help you reflect on your daily emotions through sentiment-assisted journaling, mood tracking, and self-care goal checklists.
 
+🔗 **Live Demo:** [View Mind Map Live](https://<your-username>.github.io/mind-map/)
+
 ## 🌟 Features
 - **Mind Map Journaling**: Write daily reflections with real-time word counts, automatic keyword-based sentiment scoring, trigger detection, and personalized coping suggestions.
 - **Mood Logger & History**: Log how you feel throughout the day alongside emotional triggers and personal notes.
