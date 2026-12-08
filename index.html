@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map – Your Personal Therapy Tracker</title>
+    <meta name="description" content="A personal mental wellness application designed to improve your emotional well-being through journaling and mood tracking.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Custom Magic Wand Cursor pointer -->
+    <div id="magic-wand" class="magic-wand">🪄</div>
+
+    <!-- Initial Page Splash Screen Overlay -->
+    <div id="page-splash-overlay" class="page-splash-overlay">
+        <div class="sunflower-loading-box">
+            <div class="sunflower-spinner-wrapper">
+                <svg class="sunflower-svg animate-sunflower" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="14" fill="#78350f" stroke="#fbbf24" stroke-width="2.5" />
+                    <g fill="#fbbf24" stroke="#f59e0b" stroke-width="1">
+                        <path d="M50,12 C47,25 53,25 50,12 Z" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(30 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(60 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(90 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(120 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(150 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(180 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(210 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(240 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(270 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(300 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(330 50 50)" />
+                    </g>
+                </svg>
+            </div>
+            <h1 class="gradient-text text-splash-title">Mind Map</h1>
+            <p class="text-splash-subtitle">Harmonizing Your Mental Wellness...</p>
+        </div>
+    </div>
+
+    <!-- Background Glow Blobs -->
+    <div class="glow-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- 1. Authentication Splash Screen (Shown if not logged in) -->
+    <div id="auth-gate" class="auth-gate">
+        <div class="splash-container">
+            <div class="splash-welcome glass-card">
+                <div class="logo-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                        <path d="M12 6v12M6 12h12M7.5 7.5l9 9M16.5 7.5l-9 9"/>
+                    </svg>
+                </div>
+                <h1 class="gradient-text">Mind Map</h1>
+                <p class="splash-tagline">Map Your Mind. Track Your Healing.</p>
+                <p class="splash-description">
+                    Daily mood mapping, automated sentiment insights, and personal self-care goal tracking in a secure, privacy-first interface.
+                </p>
+                <div class="splash-indicators">
+                    <span>🛡️ Privacy First</span>
+                    <span>🧠 Sentiment Insights</span>
+                    <span>📔 Daily Journaling</span>
+                </div>
+            </div>
+
+            <div class="auth-card glass-card">
+                <div class="auth-header">
+                    <h2 id="auth-title">Welcome Portal</h2>
+                    <p id="auth-subtitle">Login to access your wellness dashboard</p>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form-container">
+                    <div class="auth-form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" class="auth-input" value="sruthi@mindmap.well" required>
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" class="auth-input" value="••••••••••••" required>
+                    </div>
+                    <button class="glow-btn auth-btn" id="login-submit-btn">Login and Connect</button>
+                    <div class="auth-footer">
+                        New to Mind Map? <a href="#" id="link-to-register">Create Account</a>
+                    </div>
+                </div>
+
+                <!-- Registration Form (Hidden by default) -->
+                <div id="register-form-container" style="display: none;">
+                    <div class="auth-form-group">
+                        <label for="reg-name">Preferred Name</label>
+                        <input type="text" id="reg-name" class="auth-input" placeholder="e.g. Alex" required>
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" class="auth-input" placeholder="name@domain.com" required>
+                    </div>
+                    <div class="auth-form-group">
+                        <label for="reg-pass">Password</label>
+                        <input type="password" id="reg-pass" class="auth-input" placeholder="Create robust password" required>
+                    </div>
+                    <button class="glow-btn auth-btn" id="reg-submit-btn">Register and Connect</button>
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" id="link-to-login">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Application Shell (Hidden if not logged in) -->
+    <div id="app-shell" class="app-shell" style="display: none;">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                        <path d="M12 6v12M6 12h12M7.5 7.5l9 9M16.5 7.5l-9 9"/>
+                    </svg>
+                </div>
+                <span class="sidebar-title">Mind Map</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="sidebar-item active" data-target="dashboard">
+                        <button>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                            <span>Dashboard</span>
+                        </button>
+                    </li>
+                    <li class="sidebar-item" data-target="journal">
+                        <button>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <span>Journal Editor</span>
+                        </button>
+                    </li>
+                    <li class="sidebar-item" data-target="mood">
+                        <button>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+                            <span>Mood Logger</span>
+                        </button>
+                    </li>
+                    <li class="sidebar-item" data-target="profile">
+                        <button>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>Profile & Goals</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <div class="user-avatar-mini" id="user-avatar-char">S</div>
+                    <div class="user-meta-mini">
+                        <span class="user-name-mini" id="user-name-badge">Sruthi</span>
+                        <span class="user-status-mini">Active Session</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            <!-- Header bar -->
+            <header class="app-header">
+                <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="header-breadcrumbs">
+                    <span class="breadcrumb-app">Mind Map</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-panel" id="active-panel-title">Dashboard</span>
+                </div>
+                <div class="header-actions">
+                    <div class="quick-streak-badge">
+                        <span>🔥</span>
+                        <span id="header-streak-val">5 Days</span>
+                    </div>
+                    <button class="quick-log-btn" id="header-quick-log-btn">+ Quick Log</button>
+                </div>
+            </header>
+
+            <!-- Content Area Scrollable -->
+            <div class="app-content">
+
+                <!-- PANEL: DASHBOARD -->
+                <section class="ui-panel active" id="panel-dashboard">
+                    <div class="panel-intro">
+                        <h2 class="gradient-text">Welcome Back, <span class="user-name-placeholder">Sruthi</span></h2>
+                        <p>Healing is a journey of small daily steps. Here is your wellness overview for today.</p>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="db-grid">
+                        <div class="db-card glass-card">
+                            <span class="db-card-label">Journaling Streak</span>
+                            <span class="db-card-value" id="db-streak-val">5 Days</span>
+                            <span class="db-card-sub text-success">Keep it going!</span>
+                        </div>
+                        <div class="db-card glass-card">
+                            <span class="db-card-label">Last Logged Mood</span>
+                            <span class="db-card-value" id="db-mood-val">Calm 😌</span>
+                            <span class="db-card-sub" id="db-mood-time">Logged just now</span>
+                        </div>
+                        <div class="db-card glass-card">
+                            <span class="db-card-label">Total Journals</span>
+                            <span class="db-card-value" id="db-journals-val">15 Entries</span>
+                            <span class="db-card-sub">Reflections saved</span>
+                        </div>
+                        <div class="db-card glass-card">
+                            <span class="db-card-label">Self-Care Progress</span>
+                            <span class="db-card-value" id="db-progress-val">66%</span>
+                            <div class="goal-progress-bar" style="margin-top: 0.5rem; height: 8px;">
+                                <div class="goal-progress" id="db-progress-bar-fill" style="width: 66%; background: var(--accent);"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="db-split-layout">
+                        <!-- Left: Daily Reflection Advice & Quick Check-in -->
+                        <div class="db-main-column">
+                            <div class="glass-card advice-card">
+                                <h3>💡 Daily Insight</h3>
+                                <p id="advice-quote">"Your feelings are valid, and sharing them with yourself is the first step of self-care. Take a brief pause today to notice what makes you smile."</p>
+                                <div class="advice-action">
+                                    <button class="glow-btn alt" id="advice-action-btn">Log a Journal</button>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Quick Mood checkin -->
+                            <div class="glass-card quick-mood-check">
+                                <h3>How are you feeling right now?</h3>
+                                <div class="quick-mood-options">
+                                    <button class="quick-mood-opt" data-mood="Happy" data-emoji="😊" title="Happy">😊</button>
+                                    <button class="quick-mood-opt" data-mood="Calm" data-emoji="😌" title="Calm">😌</button>
+                                    <button class="quick-mood-opt" data-mood="Tired" data-emoji="😴" title="Tired">😴</button>
+                                    <button class="quick-mood-opt" data-mood="Stressed" data-emoji="😔" title="Stressed">😔</button>
+                                    <button class="quick-mood-opt" data-mood="Anxious" data-emoji="😰" title="Anxious">😰</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Goal Checklist & Recent Logs -->
+                        <div class="db-side-column">
+                            <div class="glass-card checklist-card">
+                                <h3>Today's Self-Care Checklist</h3>
+                                <ul class="self-care-checklist">
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="goal-journal" class="goal-checkbox">
+                                            <span class="checkmark"></span>
+                                            Write in Journal
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="goal-mood" class="goal-checkbox">
+                                            <span class="checkmark"></span>
+                                            Register Daily Mood
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="check-container">
+                                            <input type="checkbox" id="goal-breathing" class="goal-checkbox">
+                                            <span class="checkmark"></span>
+                                            Take a 5-Min Mindful Pause
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass-card recent-activity-card">
+                                <h3>Recent Activity</h3>
+                                <div class="recent-list" id="db-recent-list">
+                                    <!-- Populated dynamically via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL: JOURNAL EDITOR -->
+                <section class="ui-panel" id="panel-journal">
+                    <div class="panel-header-app">
+                        <h3>AI-Assisted Journal Editor</h3>
+                        <p>Write your thoughts and perform real-time sentiment analysis</p>
+                    </div>
+
+                    <div class="journal-editor-container">
+                        <!-- Write Section -->
+                        <div class="journal-textarea-wrapper">
+                            <textarea class="journal-textarea" id="journal-text" placeholder="Write down whatever is on your mind today. What are you grateful for? What is causing you stress? Express your raw thoughts..."></textarea>
+                            <div class="journal-btn-row">
+                                <span class="word-counter" id="journal-word-count">0 words</span>
+                                <button class="glow-btn" id="journal-analyze-btn">Analyze & Save Entry</button>
+                            </div>
+                        </div>
+
+                        <!-- Analysis Panel -->
+                        <div class="journal-analysis-results glass-card">
+                            <h3>Sentiment NLP Analysis</h3>
+                            <div class="analysis-row">
+                                <span class="analysis-lbl">Detected Sentiment:</span>
+                                <strong id="analysis-sentiment-label" style="color: var(--primary);">Waiting for entry...</strong>
+                            </div>
+                            <div class="analysis-sentiment-meter">
+                                <div class="sentiment-meter-bar" id="sentiment-bar" style="width: 0%"></div>
+                            </div>
+
+                            <h3 style="margin-top: 1.5rem;">Stress & Anxiety Triggers</h3>
+                            <div class="keywords-badges" id="keywords-badges">
+                                <span class="keyword-badge empty">No keywords tagged yet</span>
+                            </div>
+
+                            <h3 style="margin-top: 1.5rem;">Coping Suggestion</h3>
+                            <p id="coping-suggestion-box" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                                After you complete and log your journal entry, our local model will suggest custom coping actions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Saved Journals History -->
+                    <div class="journal-history-wrapper glass-card">
+                        <h3>Journal History Logs</h3>
+                        <div class="journal-history-list" id="journal-history-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL: MOOD LOGGER -->
+                <section class="ui-panel" id="panel-mood">
+                    <div class="panel-header-app">
+                        <h3>Mood Registration Center</h3>
+                        <p>Record your feelings and tracking metrics triggers</p>
+                    </div>
+
+                    <div class="mood-registration-box glass-card">
+                        <h3>How do you feel in this moment?</h3>
+                        <div class="mood-picker">
+                            <div class="mood-option" data-mood="Happy" data-emoji="😊">
+                                <span class="mood-emoji">😊</span>
+                                <span class="mood-name">Happy</span>
+                            </div>
+                            <div class="mood-option" data-mood="Calm" data-emoji="😌">
+                                <span class="mood-emoji">😌</span>
+                                <span class="mood-name">Calm</span>
+                            </div>
+                            <div class="mood-option" data-mood="Tired" data-emoji="😴">
+                                <span class="mood-emoji">😴</span>
+                                <span class="mood-name">Tired</span>
+                            </div>
+                            <div class="mood-option" data-mood="Stressed" data-emoji="😔">
+                                <span class="mood-emoji">😔</span>
+                                <span class="mood-name">Stressed</span>
+                            </div>
+                            <div class="mood-option" data-mood="Anxious" data-emoji="😰">
+                                <span class="mood-emoji">😰</span>
+                                <span class="mood-name">Anxious</span>
+                            </div>
+                        </div>
+
+                        <h3>What triggers this state?</h3>
+                        <div class="trigger-picker">
+                            <button class="trigger-opt-btn" data-trigger="Work">💼 Work / Projects</button>
+                            <button class="trigger-opt-btn" data-trigger="Family">🏠 Family / Home</button>
+                            <button class="trigger-opt-btn" data-trigger="Social">👥 Friends / Social</button>
+                            <button class="trigger-opt-btn" data-trigger="Sleep">🌙 Sleep / Fatigue</button>
+                            <button class="trigger-opt-btn" data-trigger="Health">🍎 Health / Diet</button>
+                            <button class="trigger-opt-btn" data-trigger="Hobbies">🎮 Hobbies / Leisure</button>
+                        </div>
+
+                        <div class="auth-form-group" style="margin-top: 1.5rem;">
+                            <label for="mood-notes">Add Reflection Note (Optional)</label>
+                            <input type="text" class="mood-log-notes" placeholder="e.g. coffee jitters, heavy load, got compliments, nice call" id="mood-notes">
+                        </div>
+
+                        <button class="glow-btn mood-submit-btn" id="mood-submit-btn" style="width: auto; padding: 0.8rem 2.5rem;">Save Mood Entry</button>
+                    </div>
+
+                    <!-- Mood History List -->
+                    <div class="mood-history-wrapper glass-card">
+                        <h3>Mood Entry Logs</h3>
+                        <div class="mood-history-list" id="mood-history-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PANEL: USER PROFILE & SETTINGS -->
+                <section class="ui-panel" id="panel-profile">
+                    <div class="panel-header-app">
+                        <h3>User Settings & Profile Goals</h3>
+                        <p>Configure preferences, objectives, and account data states</p>
+                    </div>
+
+                    <div class="profile-meta-grid">
+                        <div class="profile-main-col glass-card">
+                            <div class="profile-main-info">
+                                <div class="profile-avatar-large" id="profile-avatar-char">S</div>
+                                <div class="profile-details-text">
+                                    <h4 id="profile-display-name">Sruthi</h4>
+                                    <p id="profile-display-email">sruthi@mindmap.well</p>
+                                </div>
+                            </div>
+
+                            <hr style="border: 0; border-top: 1px solid var(--border-glass); margin: 1.5rem 0;">
+
+                            <h3 style="margin-bottom: 1rem;">Profile Customization Settings</h3>
+                            <div class="auth-form-group">
+                                <label for="pref-username">Change Preferred Name</label>
+                                <input type="text" id="pref-username" class="auth-input" value="Sruthi">
+                            </div>
+                            <div class="auth-form-group">
+                                <label for="pref-email">Update Email Address</label>
+                                <input type="email" id="pref-email" class="auth-input" value="sruthi@mindmap.well">
+                            </div>
+
+                            <button class="glow-btn" id="save-profile-btn" style="width: auto; padding: 0.75rem 2rem; margin-top: 1rem;">Save Profile Settings</button>
+                        </div>
+
+                        <!-- Side stats column -->
+                        <div class="profile-side-col">
+                            <div class="profile-stats-card glass-card">
+                                <h3>Account Authority Info</h3>
+                                <div class="profile-stat-item">
+                                    <span>Session Status:</span>
+                                    <span class="badge-accent">Active</span>
+                                </div>
+                                <div class="profile-stat-item">
+                                    <span>Joined Date:</span>
+                                    <span>July 2026</span>
+                                </div>
+                                <div class="profile-stat-item">
+                                    <span>Streak Target:</span>
+                                    <span>7 Days</span>
+                                </div>
+                            </div>
+
+                            <div class="danger-zone-card glass-card">
+                                <h3 style="color: #ef4444;">Storage Danger Zone</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                                    Resetting storage will wipe out all logged journals, mood entries, streaks, and customization profiles permanently.
+                                </p>
+                                <button class="glow-btn alt" id="reset-storage-btn" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3); color: #ef4444;">
+                                    Clear Application Storage
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Action Submission Sunflower Loader Modal Overlay -->
+    <div id="sunflower-action-loader" class="sunflower-action-loader" style="display: none;">
+        <div class="sunflower-loader-content glass-card">
+            <div class="sunflower-spinner-wrapper">
+                <svg class="sunflower-svg animate-sunflower" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="14" fill="#78350f" stroke="#fbbf24" stroke-width="2.5" />
+                    <g fill="#fbbf24" stroke="#f59e0b" stroke-width="1">
+                        <path d="M50,12 C47,25 53,25 50,12 Z" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(30 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(60 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(90 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(120 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(150 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(180 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(210 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(240 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(270 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(300 50 50)" />
+                        <path d="M50,12 C47,25 53,25 50,12 Z" transform="rotate(330 50 50)" />
+                    </g>
+                </svg>
+            </div>
+            <p id="sunflower-loader-text" class="sunflower-loader-text">Processing emotional parameters...</p>
+        </div>
+    </div>
+
+    <!-- Script imports -->
+    <script src="app.js"></script>
+</body>
+</html>
