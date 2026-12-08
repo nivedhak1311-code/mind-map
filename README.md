@@ -31,8 +31,3 @@ A mental wellness web application designed to help you reflect on your daily emo
    http://localhost:8000
    ```
    *(Keep the terminal open while using the app; press `Ctrl + C` in the terminal to stop the server.)*
-
-## 📂 Project Structure
-- `index.html` – Application UI layout, views, and authentication screens.
-- `styles.css` – Custom modern premium styles, animations, and responsive layout rules.
-- `app.js` – Application logic, sentiment keyword analysis, and state management.
